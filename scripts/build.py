@@ -34,6 +34,9 @@ PUBLIC = ROOT / "public"
 SITE_URL = "https://balls.93.fyi"
 PDF_NAME = "LT-Pro-48-handout.pdf"
 
+# Ball kinds drawn with a beveled ring around each hole.
+BEVELED = {"lt", "x4"}
+
 GOLDEN_ANGLE = math.pi * (3.0 - math.sqrt(5.0))
 
 # Holes whose surface normal faces the viewer less than this are dropped. Holes
@@ -152,7 +155,8 @@ def ball_svg(kind: str, n: int, hole_r: float, title: str) -> tuple[str, int]:
     direction shrinks with depth, as a circle on a sphere would.
 
     Args:
-        kind: ``"lt"`` (chamfered holes) or ``"fr"`` (plain drilled holes).
+        kind: ``"lt"`` (green, chamfered holes), ``"fr"`` (yellow, plain
+            drilled holes) or ``"x4"`` (yellow, beveled holes).
         n: Total holes on the ball.
         hole_r: Hole radius in drawing units (ball radius is 90).
         title: Accessible title for the drawing.
@@ -176,7 +180,7 @@ def ball_svg(kind: str, n: int, hole_r: float, title: str) -> tuple[str, int]:
         angle = math.degrees(math.atan2(-h.y, h.x))
         # A hole at the very center has no radial direction; any angle works.
         rx, ry = hole_r * h.depth, hole_r
-        if kind == "lt":
+        if kind in BEVELED:
             parts.append(ellipse(cx, cy, rx * 1.55, ry * 1.55, angle, "bevel"))
         parts.append(ellipse(cx, cy, rx, ry, angle, "hole"))
     parts.append(
@@ -231,26 +235,41 @@ FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 """
 
 
+def draw_balls(full_titles: bool = True) -> dict[str, tuple[str, int]]:
+    """Draw all three balls.
+
+    Args:
+        full_titles: Use the long accessible titles (page) or short ones (og).
+
+    Returns:
+        SVG markup and visible hole count, keyed by ball kind.
+    """
+    specs = {
+        "lt": (48, 7.0, "LT Pro 48", "bright green, 48 holes with beveled edges"),
+        "fr": (40, 8.0, "Franklin X-40", "optic yellow, 40 plain drilled holes"),
+        "x4": (44, 7.4, "Franklin X-44", "optic yellow, 44 holes with beveled edges"),
+    }
+    out = {}
+    for kind, (n, hole_r, name, desc) in specs.items():
+        if kind == "lt" and full_titles:
+            name = "Life Time LT Pro 48"
+        title = f"{name}: {desc}" if full_titles else name
+        out[kind] = ball_svg(kind, n, hole_r, title)
+    return out
+
+
 def build_html() -> dict[str, int]:
     """Fill the page template and write ``public/index.html``.
 
     Returns:
         Visible hole counts per ball, for the caption sanity check.
     """
-    lt, lt_count = ball_svg(
-        "lt", 48, 7.0, "Life Time LT Pro 48: bright green, 48 holes with beveled edges"
-    )
-    fr, fr_count = ball_svg(
-        "fr", 40, 8.0, "Franklin X-40: optic yellow, 40 plain drilled holes"
-    )
+    balls = draw_balls()
     html = (SRC / "index.html").read_text()
-    replacements = {
-        "{{BALL_LT}}": lt,
-        "{{BALL_FR}}": fr,
-        "{{LT_VISIBLE}}": str(lt_count),
-        "{{FR_VISIBLE}}": str(fr_count),
-        "{{QR}}": qr_svg(SITE_URL),
-    }
+    replacements = {"{{QR}}": qr_svg(SITE_URL)}
+    for kind, (svg, count) in balls.items():
+        replacements[f"{{{{BALL_{kind.upper()}}}}}"] = svg
+        replacements[f"{{{{{kind.upper()}_VISIBLE}}}}"] = str(count)
     for key, value in replacements.items():
         html = html.replace(key, value)
     if "{{" in html:
@@ -260,7 +279,7 @@ def build_html() -> dict[str, int]:
     PUBLIC.mkdir(exist_ok=True)
     (PUBLIC / "index.html").write_text(html)
     (PUBLIC / "favicon.svg").write_text(FAVICON)
-    return {"lt": lt_count, "fr": fr_count}
+    return {kind: count for kind, (_, count) in balls.items()}
 
 
 def chromium_path() -> str:
@@ -291,16 +310,11 @@ def build_og() -> None:
     """Render the 1200x630 share image from ``src/og.html`` with Chromium."""
     from playwright.sync_api import sync_playwright
 
-    lt, _ = ball_svg("lt", 48, 7.0, "LT Pro 48")
-    fr, _ = ball_svg("fr", 40, 8.0, "Franklin X-40")
+    balls = draw_balls(full_titles=False)
     styles = (SRC / "index.html").read_text().split("/*BALL-STYLE*/")[1]
-    html = (
-        (SRC / "og.html")
-        .read_text()
-        .replace("{{BALL_LT}}", lt)
-        .replace("{{BALL_FR}}", fr)
-        .replace("{{BALL_STYLE}}", styles)
-    )
+    html = (SRC / "og.html").read_text().replace("{{BALL_STYLE}}", styles)
+    for kind, (svg, _) in balls.items():
+        html = html.replace(f"{{{{BALL_{kind.upper()}}}}}", svg)
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=chromium_path())
         page = browser.new_page(viewport={"width": 1200, "height": 630})
@@ -322,7 +336,7 @@ def main() -> None:
     parser.add_argument("--pdf", action="store_true", help="render the handout PDF")
     args = parser.parse_args()
     counts = build_html()
-    print(f"visible holes: LT {counts['lt']}, Franklin {counts['fr']}")
+    print(f"visible holes: LT {counts['lt']}, X-40 {counts['fr']}, X-44 {counts['x4']}")
     if args.og:
         build_og()
         print("wrote public/og.png")

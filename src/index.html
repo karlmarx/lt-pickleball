@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LT Pro 48 vs Franklin X-40: the evidence | Ball comparison</title>
-<meta name="description" content="The Life Time LT Pro 48 compared with the Franklin X-40 for open play: what has been measured, what is only claimed, the case against switching, and a court test.">
+<title>LT Pro 48 vs Franklin X-40 vs X-44: the evidence | Ball comparison</title>
+<meta name="description" content="The Life Time LT Pro 48, Franklin X-40 and Franklin X-44 compared for open play: what has been measured, what reviewers report, what is only claimed, and a court test.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101410" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
@@ -13,8 +13,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://balls.93.fyi/">
-<meta property="og:title" content="LT Pro 48 vs Franklin X-40: the evidence">
-<meta property="og:description" content="Faster and higher bouncing in one independent test. Durability claims are unproven. Sources, the case against, and a court test.">
+<meta property="og:title" content="LT Pro 48 vs X-40 vs X-44: the evidence">
+<meta property="og:description" content="Three outdoor balls side by side: measured speed and bounce, reviewer opinions, durability claims, and a court test.">
 <meta property="og:image" content="https://balls.93.fyi/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -34,6 +34,9 @@
   --fr: #c9b437;
   --fr-ink: #5c4d00;
   --fr-tint: #fbf6dc;
+  --x4: #2f6fb0;
+  --x4-ink: #164a80;
+  --x4-tint: #eaf2fb;
   --bad: #9b1c14;
   --focus: #0b57d0;
   --radius: 14px;
@@ -52,6 +55,8 @@
     --lt-btn: #17501b;
     --fr-ink: #e8d36a;
     --fr-tint: #24221a;
+    --x4-ink: #9cc8f5;
+    --x4-tint: #17202b;
     --bad: #ff8a80;
     --focus: #8ab4f8;
   }
@@ -109,6 +114,8 @@ a { color: var(--lt-ink); text-underline-offset: 3px; text-decoration-thickness:
 .reasons { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; counter-reset: r; }
 .reasons li { background: var(--surface); border-radius: var(--radius); padding: 20px 20px 4px; border-left: 6px solid var(--lt); counter-increment: r; }
 .reasons h3::before { content: counter(r) ". "; color: var(--lt-ink); }
+.reasons.x4 li { border-left-color: var(--x4); }
+.reasons.x4 h3::before { color: var(--x4-ink); }
 .grade { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 1px 7px; border-radius: 6px; border: 2px solid currentColor; margin-right: 4px; vertical-align: 1px; white-space: nowrap; }
 .g-meas { color: var(--lt-ink); }
 .g-rep { color: var(--fr-ink); }
@@ -122,12 +129,13 @@ a { color: var(--lt-ink); text-underline-offset: 3px; text-decoration-thickness:
 
 /* Ball diagram */
 .balls { display: grid; gap: 28px; margin-top: 24px; }
-@media (min-width: 700px) { .balls { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 760px) { .balls { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
 .ball-fig { margin: 0; }
 .ball-fig h3 { margin-bottom: .1em; }
 .ball-fig .spec { font-weight: 800; letter-spacing: .06em; margin: 0 0 8px; font-size: .9rem; }
 .ball-fig.lt h3, .ball-fig.lt .spec { color: var(--lt-ink); }
 .ball-fig.fr h3, .ball-fig.fr .spec { color: var(--fr-ink); }
+.ball-fig.x4 h3, .ball-fig.x4 .spec { color: var(--x4-ink); }
 .ball-btn {
   display: block; width: 100%; max-width: 280px; margin: 0 auto; padding: 8px;
   background: none; border: 2px dashed transparent; border-radius: 20px; cursor: pointer; color: var(--text); font: inherit;
@@ -141,6 +149,9 @@ a { color: var(--lt-ink); text-underline-offset: 3px; text-decoration-thickness:
 .ball-lt .hole { fill: #133a0e; }
 .ball-lt .bevel { fill: #c7f3a4; stroke: #3c8f26; stroke-width: .6; }
 .ball-fr .hole { fill: #4d4708; stroke: #2f2b03; stroke-width: .8; }
+.ball-x4 .s0 { stop-color: #fdfcb0; } .ball-x4 .s1 { stop-color: #eee93f; } .ball-x4 .s2 { stop-color: #a8a116; }
+.ball-x4 .hole { fill: #4d4708; }
+.ball-x4 .bevel { fill: #fbf8c4; stroke: #9a9212; stroke-width: .6; }
 .ball .rim { stroke: rgba(0,0,0,.35); stroke-width: 1.5; }
 .ball .focus-ring { fill: none; stroke: #0b57d0; stroke-width: 3; stroke-dasharray: 5 4; opacity: 0; }
 /*BALL-STYLE*/
@@ -183,7 +194,9 @@ a { color: var(--lt-ink); text-underline-offset: 3px; text-decoration-thickness:
 .h2h thead th { font-size: .9rem; letter-spacing: .06em; text-transform: uppercase; border-bottom: 3px solid var(--lt); }
 .h2h thead th.c-fr { border-bottom-color: var(--fr); color: var(--fr-ink); }
 .h2h thead th.c-lt { color: var(--lt-ink); }
-.h2h tbody th { width: 22%; font-weight: 800; }
+.h2h thead th.c-x4 { border-bottom-color: var(--x4); color: var(--x4-ink); }
+.h2h tbody th { width: 19%; font-weight: 800; }
+.h2h td { width: 27%; }
 .h2h td.c-lt { background: var(--lt-tint); font-weight: 700; }
 @media (max-width: 599px) {
   .h2h, .h2h tbody, .h2h tr, .h2h th, .h2h td { display: block; width: auto; }
@@ -195,7 +208,11 @@ a { color: var(--lt-ink); text-underline-offset: 3px; text-decoration-thickness:
   .h2h td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
   .h2h td.c-lt::before { color: var(--lt-ink); }
   .h2h td.c-fr::before { color: var(--fr-ink); }
+  .h2h td.c-x4 { border-left-color: var(--x4); margin-top: 8px; }
+  .h2h td.c-x4::before { color: var(--x4-ink); }
 }
+.h2h td small { display: block; font-weight: 500; color: var(--muted); font-size: .85em; margin-top: 2px; }
+.h2h tbody tr.sub-h th { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: 24px; border-bottom: 2px solid var(--line); }
 
 /* Fair questions */
 .fair { display: grid; gap: 16px; }
@@ -210,15 +227,19 @@ a { color: var(--lt-ink); text-underline-offset: 3px; text-decoration-thickness:
 .steps li { margin-bottom: .4em; }
 .vote-q { font-weight: 800; font-size: 1.15rem; margin-bottom: 10px; }
 .vote { display: grid; gap: 10px; }
-@media (min-width: 600px) { .vote { grid-template-columns: 1fr 1fr 1fr; } }
+@media (min-width: 600px) { .vote { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) { .vote { grid-template-columns: repeat(4, 1fr); } }
 .vote .btn { width: 100%; min-height: 56px; }
 .vote .btn.fr { background: var(--fr); border-color: var(--fr); color: #0d0d0d; }
+.vote .btn.x4 { background: var(--x4-ink); border-color: var(--x4-ink); color: #fff; }
+@media (prefers-color-scheme: dark) { .vote .btn.x4 { background: #164a80; border-color: #164a80; } }
 .vote .btn.same { background: var(--bg); color: var(--text); border-color: var(--text); }
 .tally { margin-top: 20px; }
 .bar { display: grid; grid-template-columns: 7.5em 1fr 2.5em; align-items: center; gap: 10px; margin-bottom: 8px; font-weight: 700; }
 .bar .track { height: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
 .bar .fill { height: 100%; width: 0; background: var(--lt); }
 .bar.fr .fill { background: var(--fr); }
+.bar.x4 .fill { background: var(--x4); }
 .bar.same .fill { background: var(--muted); }
 .bar .n { text-align: right; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: no-preference) { .bar .fill { transition: width .3s; } }
@@ -278,19 +299,20 @@ footer { padding-top: 24px; padding-bottom: 40px; border-top: 2px solid var(--li
   .fair h3 { font-size: 10pt; margin-bottom: 2pt; }
   .legend { font-size: 8pt; line-height: 1.6; margin: 0 0 4pt; }
   .grade { font-size: 6.5pt; border-width: 1pt; }
-  #reasons h2, .hero .sub, .h2h tr.web-only { display: none; }
+  #reasons h2, .hero .sub, .h2h tr.web-only, #x44, #opinions { display: none; }
   #zoom > p { margin-bottom: 4pt; }
-  .h2h tbody th { width: 30%; }
+  .h2h tbody th { width: 22%; }
+  .h2h td small { display: none; }
   .reasons li { padding: 5pt 7pt 0; border-left-width: 3pt; }
   .reasons p { margin-bottom: 5pt; }
   .h2h th, .h2h td { padding: 1.5pt 6pt; }
   .fair { grid-template-columns: repeat(3, 1fr); gap: 8pt; }
   .fair div { padding: 5pt 7pt 0; }
   .fair p { margin-bottom: 4pt; }
-  .balls { grid-template-columns: 1fr 1fr; gap: 18pt; margin-top: 6pt; }
-  .ball-btn { max-width: 2in; padding: 0; border: 0; }
+  .balls { grid-template-columns: repeat(3, 1fr); gap: 12pt; margin-top: 6pt; }
+  .ball-btn { max-width: 1.6in; padding: 0; border: 0; }
   .ball-fig h3, .ball-fig .spec { text-align: center; }
-  .ball-fig ul { font-size: 10pt; }
+  .ball-fig ul { font-size: 8.8pt; }
   .caption { display: none; }
   .xsec { grid-template-columns: 1fr 1fr; gap: 12pt; margin-top: 6pt; }
   .xsec figure { padding: 9pt; }
@@ -305,8 +327,8 @@ footer { padding-top: 24px; padding-bottom: 40px; border-top: 2px solid var(--li
 
 <header class="hero">
   <span class="kicker">Ball comparison. Evidence review.</span>
-  <h1>LT&nbsp;Pro&nbsp;48 vs <span>Franklin&nbsp;X-40.</span></h1>
-  <p class="sub">How the Life Time LT Pro 48 compares with the Franklin X-40 for open play. This page separates what has been measured from what the manufacturer claims and what nobody has tested, then gives a court test to settle the rest.</p>
+  <h1>LT&nbsp;Pro&nbsp;48 vs <span>Franklin&nbsp;X-40</span> vs&nbsp;X-44.</h1>
+  <p class="sub">How the Life Time LT Pro 48, the Franklin X-40 and Franklin's new X-44 compare for open play. This page separates what has been measured from what reviewers report, what the makers claim, and what nobody has tested, then gives a court test to settle the rest.</p>
   <div class="cta-row">
     <a class="btn" href="#reasons">See the evidence</a>
     <a class="btn ghost" href="#test">Run the court test</a>
@@ -320,10 +342,12 @@ footer { padding-top: 24px; padding-bottom: 40px; border-top: 2px solid var(--li
     <li><strong>Reported, not measured:</strong> reviewers say it holds its shape and copes with heat better. Their game counts for durability are about equal.<a class="cite" href="#s7">[7]</a><a class="cite" href="#s8">[8]</a></li>
     <li><strong>Maker's claim:</strong> beveled hole edges reduce cracking. Life Time has published no test data for it.<a class="cite" href="#s3">[3]</a></li>
     <li><strong>Against:</strong> the LT is not on the USA Pickleball approved list, it is harder to see, and some players find it too fast.<a class="cite" href="#s11">[11]</a><a class="cite" href="#s9">[9]</a></li>
-    <li><strong>Unknown:</strong> crack rate on our courts. The court test below is how we find out.</li>
+    <li><strong>New, the X-44:</strong> measured between the two on speed, with the highest bounce of the three when new, but it loses more bounce as it breaks in.<a class="cite" href="#s6">[6]</a> Reviewers find it easier to see than the LT.<a class="cite" href="#s6">[6]</a><a class="cite" href="#s17">[17]</a> Its durability is unproven and it is not on the USA Pickleball list either.<a class="cite" href="#s18">[18]</a></li>
+    <li><strong>Unknown:</strong> crack rate on our courts for any of the three. The court test below is how we find out.</li>
   </ul>
   <div class="cta-row">
     <a class="btn" href="#test">Court test</a>
+    <a class="btn ghost" href="#opinions">Reviews side by side</a>
     <a class="btn ghost" href="#sources">Sources</a>
     <a class="btn ghost" href="/LT-Pro-48-handout.pdf" download>Printable handout (PDF)</a>
   </div>
@@ -332,7 +356,7 @@ footer { padding-top: 24px; padding-bottom: 40px; border-top: 2px solid var(--li
 
 <section id="reasons" class="sec" aria-labelledby="reasons-h">
   <span class="kicker">Claim by claim</span>
-  <h2 id="reasons-h">What the evidence supports.</h2>
+  <h2 id="reasons-h">What the evidence supports for the LT Pro 48.</h2>
   <p class="legend"><span class="grade g-meas">Measured</span> independent numbers. <span class="grade g-rep">Reported</span> reviewer experience, no controlled test. <span class="grade g-claim">Maker's claim</span> no data published. <span class="grade g-none">Not tested</span></p>
   <ol class="reasons">
     <li><h3>Faster, higher bounce.</h3><p><span class="grade g-meas">Measured</span> Pickleball Effect measured used balls at 59.7 mph (LT) and 57.7 mph (X-40) on drives, with bounce of 22.4 in and 20.9 in.<a class="cite" href="#s6">[6]</a> One reviewer; sample size and temperature are not published.</p></li>
@@ -347,7 +371,7 @@ footer { padding-top: 24px; padding-bottom: 40px; border-top: 2px solid var(--li
 <section id="side" class="sec" aria-labelledby="side-h">
   <span class="kicker">Construction</span>
   <h2 id="side-h">Same size and weight. Different build.</h2>
-  <p>Both balls are about 2.9 inches across and about 26 g. The differences are hole count, hole edges, and how the shell is molded. These specs come from the retailer's product pages.<a class="cite" href="#s4">[4]</a><a class="cite" href="#s5">[5]</a></p>
+  <p>All three balls are about 2.9 inches across and about 26 g. The differences are hole count, hole edges, and how the shell is molded. These specs come from the retailer's and Franklin's product pages.<a class="cite" href="#s4">[4]</a><a class="cite" href="#s5">[5]</a><a class="cite" href="#s13">[13]</a> The X-44 is closer to the LT in design than to the X-40: beveled holes and a two-piece shell.</p>
   <div class="balls">
     <figure class="ball-fig lt">
       <h3>Life Time LT Pro 48</h3>
@@ -400,8 +424,34 @@ footer { padding-top: 24px; padding-bottom: 40px; border-top: 2px solid var(--li
         <li>One-piece, rotationally molded.<a class="cite" href="#s5">[5]</a></li>
       </ul>
     </figure>
+    <figure class="ball-fig x4">
+      <h3>Franklin X-44</h3>
+      <p class="spec">44 HOLES / 26 G</p>
+      <button class="ball-btn" type="button" aria-expanded="false" aria-controls="zoom-x4">
+        {{BALL_X4}}
+        <span class="tap noprint">Tap to zoom into a hole</span>
+      </button>
+      <div class="zoom" id="zoom-x4" hidden>
+        <svg viewBox="0 0 240 150" role="img" aria-label="Close-up of one Franklin X-44 hole with a beveled rim">
+          <defs>
+            <radialGradient id="zx-shell" cx=".3" cy=".2" r="1"><stop offset="0" stop-color="#fbf98f"/><stop offset="1" stop-color="#d3ca24"/></radialGradient>
+            <radialGradient id="zx-bevel"><stop offset=".62" stop-color="#3a3505"/><stop offset=".8" stop-color="#b8ae1c"/><stop offset="1" stop-color="#fdfbd0"/></radialGradient>
+          </defs>
+          <rect width="240" height="150" rx="12" fill="url(#zx-shell)"/>
+          <circle cx="120" cy="66" r="50" fill="url(#zx-bevel)"/>
+          <circle cx="120" cy="66" r="34" fill="#2e2a04"/>
+          <text x="120" y="140" text-anchor="middle" style="font:700 13px sans-serif;fill:#0d0d0d">beveled edge, like the LT</text>
+        </svg>
+        <p><strong>Beveled edge.</strong> Franklin calls them "precision-beveled" holes. It has not published the bevel profile, so this close-up is schematic.<a class="cite" href="#s13">[13]</a></p>
+      </div>
+      <ul>
+        <li>44 precision-beveled holes.<a class="cite" href="#s13">[13]</a></li>
+        <li>Two-piece shell.<a class="cite" href="#s13">[13]</a> One review site says injection molded; Franklin's page does not say.<a class="cite" href="#s18">[18]</a></li>
+        <li>On sale from October 28, 2026. Developed with Anna Leigh Waters over 100+ samples, per Franklin.<a class="cite" href="#s14">[14]</a><a class="cite" href="#s17">[17]</a></li>
+      </ul>
+    </figure>
   </div>
-  <p class="caption">About 20 holes of each ball are visible from any one side (this drawing shows {{LT_VISIBLE}} and {{FR_VISIBLE}}). Ball illustrations are schematic, drawn to show hole count and edge geometry, not exact factory hole placement.</p>
+  <p class="caption">About 20 holes of each ball are visible from any one side (this drawing shows {{LT_VISIBLE}}, {{FR_VISIBLE}} and {{X4_VISIBLE}}). Ball illustrations are schematic, drawn to show hole count and edge geometry, not exact factory hole placement.</p>
 </section>
 
 <section id="zoom" class="sec" aria-labelledby="zoom-h">
@@ -437,7 +487,7 @@ footer { padding-top: 24px; padding-bottom: 40px; border-top: 2px solid var(--li
         <text class="xs-text" x="160" y="81" text-anchor="middle">hole</text>
         <text class="xs-text" x="160" y="126" text-anchor="middle">beveled edge, no sharp corner</text>
       </svg>
-      <figcaption>Life Time describes the design as patent-pending (2025).<a class="cite" href="#s3">[3]</a> Whether it cuts the crack rate in open play is the main thing the court test should answer.</figcaption>
+      <figcaption>Life Time describes the design as patent-pending (2025).<a class="cite" href="#s3">[3]</a> Franklin's X-44 also uses beveled holes,<a class="cite" href="#s13">[13]</a> so both newer balls make the same bet. Whether it cuts the crack rate in open play is the main thing the court test should answer.</figcaption>
     </figure>
   </div>
   <p class="print-only fine fine-2-flip"><strong>Other side: evidence by claim, measurements, and the court test.</strong></p>
@@ -445,18 +495,58 @@ footer { padding-top: 24px; padding-bottom: 40px; border-top: 2px solid var(--li
 
 <section id="h2h" class="sec" aria-labelledby="h2h-h">
   <span class="kicker">Numbers</span>
-  <h2 id="h2h-h" class="sr-only">Measurements and specs</h2>
+  <h2 id="h2h-h">Measurements and specs, side by side.</h2>
+  <p class="legend noprint">Speed, pop, bounce and spin come from one reviewer who tested all three balls the same way,<a class="cite" href="#s6">[6]</a> so compare across a row, not with other sites' numbers. Used means after his break-in. Sample sizes and temperature are not published.</p>
   <table class="h2h">
-    <caption class="sr-only">Life Time LT Pro 48 compared with Franklin X-40</caption>
-    <thead><tr><td></td><th scope="col" class="c-lt">Life Time LT Pro 48</th><th scope="col" class="c-fr">Franklin X-40</th></tr></thead>
+    <caption class="sr-only">Life Time LT Pro 48 compared with Franklin X-40 and Franklin X-44</caption>
+    <thead><tr><td></td><th scope="col" class="c-lt">Life Time LT Pro 48</th><th scope="col" class="c-fr">Franklin X-40</th><th scope="col" class="c-x4">Franklin X-44</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Drive speed, used ball <a class="cite" href="#s6">[6]</a></th><td class="c-lt" data-label="LT Pro 48">59.7 mph</td><td class="c-fr" data-label="Franklin X-40">57.7 mph</td></tr>
-      <tr><th scope="row">Pop, new / used <a class="cite" href="#s6">[6]</a></th><td class="c-lt" data-label="LT Pro 48">39.2 / 39.0 mph</td><td class="c-fr" data-label="Franklin X-40">37.8 / 37.1 mph</td></tr>
-      <tr><th scope="row">Bounce, new / used <a class="cite" href="#s6">[6]</a></th><td class="c-lt" data-label="LT Pro 48">22.8 / 22.4 in</td><td class="c-fr" data-label="Franklin X-40">21.1 / 20.9 in</td></tr>
-      <tr><th scope="row">Games per ball <a class="cite" href="#s8">[8]</a></th><td class="c-lt" data-label="LT Pro 48">20 to 25 (one reviewer)</td><td class="c-fr" data-label="Franklin X-40">20 to 30 (one reviewer)</td></tr>
-      <tr class="web-only"><th scope="row">Build <a class="cite" href="#s4">[4]</a><a class="cite" href="#s5">[5]</a></th><td class="c-lt" data-label="LT Pro 48">48 holes, chamfered. Two-piece, injection molded</td><td class="c-fr" data-label="Franklin X-40">40 holes, drilled. One-piece, rotationally molded</td></tr>
-      <tr><th scope="row">USA Pickleball approved <a class="cite" href="#s11">[11]</a></th><td class="c-lt" data-label="LT Pro 48">Not on the list. Rules cap holes at 40</td><td class="c-fr" data-label="Franklin X-40">Yes</td></tr>
-      <tr><th scope="row">Price per ball <a class="cite" href="#s8">[8]</a></th><td class="c-lt" data-label="LT Pro 48">$2.50 to $4.33</td><td class="c-fr" data-label="Franklin X-40">$2.00 to $4.33</td></tr>
+      <tr><th scope="row">Drive speed, used ball <a class="cite" href="#s6">[6]</a></th><td class="c-lt" data-label="LT Pro 48">59.7 mph</td><td class="c-fr" data-label="Franklin X-40">57.7 mph</td><td class="c-x4" data-label="Franklin X-44">58.8 mph</td></tr>
+      <tr><th scope="row">Pop, new / used <a class="cite" href="#s6">[6]</a></th><td class="c-lt" data-label="LT Pro 48">39.2 / 39.0 mph</td><td class="c-fr" data-label="Franklin X-40">37.8 / 37.1 mph</td><td class="c-x4" data-label="Franklin X-44">40.0 / 39.3 mph</td></tr>
+      <tr><th scope="row">Bounce, new / used <a class="cite" href="#s6">[6]</a></th><td class="c-lt" data-label="LT Pro 48">22.8 / 22.4 in</td><td class="c-fr" data-label="Franklin X-40">21.1 / 20.9 in</td><td class="c-x4" data-label="Franklin X-44">24.1 / 22.9 in<small>Drops the most with break-in</small></td></tr>
+      <tr><th scope="row">Spin, used ball <a class="cite" href="#s6">[6]</a></th><td class="c-lt" data-label="LT Pro 48">2,092 rpm</td><td class="c-fr" data-label="Franklin X-40">2,089 rpm</td><td class="c-x4" data-label="Franklin X-44">2,126 rpm</td></tr>
+      <tr><th scope="row">Rebound in a ball cannon <a class="cite" href="#s15">[15]</a><a class="cite" href="#s16">[16]</a></th><td class="c-lt" data-label="LT Pro 48">About 20% above the X-40</td><td class="c-fr" data-label="Franklin X-40">Baseline</td><td class="c-x4" data-label="Franklin X-44">About 20% above the X-40, within 2% of the LT</td></tr>
+      <tr><th scope="row">Pop lost over first 100 hits <a class="cite" href="#s16">[16]</a></th><td class="c-lt" data-label="LT Pro 48">About 18%, mostly in the first 50</td><td class="c-fr" data-label="Franklin X-40">Not reported</td><td class="c-x4" data-label="Franklin X-44">About 18%, mostly in the first 50</td></tr>
+      <tr><th scope="row">Stiffness, new <a class="cite" href="#s20">[20]</a><a class="cite" href="#s22">[22]</a></th><td class="c-lt" data-label="LT Pro 48">Not published</td><td class="c-fr" data-label="Franklin X-40">About 89 to 94 lb/in<small>Two 2023 tests. Loses 10% in 4 to 7 games</small></td><td class="c-x4" data-label="Franklin X-44">Not published</td></tr>
+      <tr><th scope="row">Games per ball <a class="cite" href="#s8">[8]</a><a class="cite" href="#s6">[6]</a><a class="cite" href="#s17">[17]</a></th><td class="c-lt" data-label="LT Pro 48">20 to 25 (one reviewer)</td><td class="c-fr" data-label="Franklin X-40">20 to 30 (one reviewer)</td><td class="c-x4" data-label="Franklin X-44">Conflicting<small>Microcracks after about 7 hours (one ball, [6]). No cracks after about 30 games at about 68&deg;F ([17]).</small></td></tr>
+      <tr class="web-only"><th scope="row">Size and weight <a class="cite" href="#s4">[4]</a><a class="cite" href="#s5">[5]</a><a class="cite" href="#s13">[13]</a></th><td class="c-lt" data-label="LT Pro 48">2.9 in, 26 g</td><td class="c-fr" data-label="Franklin X-40">2.91 in, 26 g</td><td class="c-x4" data-label="Franklin X-44">2.9 in, 26 g</td></tr>
+      <tr class="web-only"><th scope="row">Build <a class="cite" href="#s4">[4]</a><a class="cite" href="#s5">[5]</a><a class="cite" href="#s13">[13]</a></th><td class="c-lt" data-label="LT Pro 48">48 holes, chamfered. Two-piece, injection molded</td><td class="c-fr" data-label="Franklin X-40">40 holes, drilled. One-piece, rotationally molded</td><td class="c-x4" data-label="Franklin X-44">44 holes, beveled. Two-piece</td></tr>
+      <tr><th scope="row">USA Pickleball approved <a class="cite" href="#s11">[11]</a><a class="cite" href="#s18">[18]</a><a class="cite" href="#s21">[21]</a></th><td class="c-lt" data-label="LT Pro 48">Not on the list</td><td class="c-fr" data-label="Franklin X-40">Yes</td><td class="c-x4" data-label="Franklin X-44">Not on the list<small>The Jan 2025 standard allows 26 to 40 holes. One reviewer reports a 2026 change for 44 holes; not confirmed.</small></td></tr>
+      <tr><th scope="row">Price per ball <a class="cite" href="#s8">[8]</a><a class="cite" href="#s17">[17]</a></th><td class="c-lt" data-label="LT Pro 48">$2.50 to $4.33</td><td class="c-fr" data-label="Franklin X-40">$2.00 to $4.33</td><td class="c-x4" data-label="Franklin X-44">$3.33 to $3.75<small>Launch price at Franklin, often sold out</small></td></tr>
+    </tbody>
+  </table>
+</section>
+
+
+<section id="x44" class="sec" aria-labelledby="x44-h">
+  <span class="kicker">The newcomer</span>
+  <h2 id="x44-h">What the evidence supports for the X-44.</h2>
+  <p>Franklin launched the X-44 on its own site on October 28, 2026, so the evidence is thin and all of it is from the first few weeks.<a class="cite" href="#s17">[17]</a><a class="cite" href="#s14">[14]</a></p>
+  <ol class="reasons x4">
+    <li><h3>Faster than the X-40, close to the LT.</h3><p><span class="grade g-meas">Measured</span> In the same test as the other two, 58.8 mph on drives, between the X-40 (57.7) and the LT (59.7).<a class="cite" href="#s6">[6]</a> In a ball cannon John Kew found about 20% more rebound than the X-40, within 2% of the LT.<a class="cite" href="#s15">[15]</a><a class="cite" href="#s16">[16]</a></p></li>
+    <li><h3>Bounces highest, then settles.</h3><p><span class="grade g-meas">Measured</span> New, it bounced 24.1 in, the highest of the three; used, 22.9 in, still the highest, but it lost 1.15 in against 0.37 in for the LT.<a class="cite" href="#s6">[6]</a> Two reviewers say new balls "come in a little hot" and slow slightly after a few games.<a class="cite" href="#s15">[15]</a><a class="cite" href="#s17">[17]</a></p></li>
+    <li><h3>Easier to see.</h3><p><span class="grade g-rep">Reported</span> Four reviewers single out its visibility, indoors and out.<a class="cite" href="#s15">[15]</a> Three say it is easier to see than the LT.<a class="cite" href="#s6">[6]</a><a class="cite" href="#s17">[17]</a><a class="cite" href="#s19">[19]</a> No one has measured visibility.</p></li>
+    <li><h3>More durable.</h3><p><span class="grade g-claim">Maker's claim</span> Franklin says the two-piece build is "engineered to provide durability," with no data.<a class="cite" href="#s14">[14]</a> Reviewers split: one ball developed microcracks after about 7 hours of play,<a class="cite" href="#s6">[6]</a> another reviewer saw no cracks in about 30 games at about 68&deg;F.<a class="cite" href="#s17">[17]</a> A third says "I don't know yet."<a class="cite" href="#s19">[19]</a></p></li>
+    <li><h3>All-weather performance.</h3><p><span class="grade g-none">Not tested</span> Franklin claims consistent flight "in all weather conditions."<a class="cite" href="#s13">[13]</a><a class="cite" href="#s14">[14]</a> No one has published heat or cold results.</p></li>
+    <li><h3>USA Pickleball approved.</h3><p><span class="grade g-none">Not supported</span> Not on the approved list as of December 2026.<a class="cite" href="#s11">[11]</a><a class="cite" href="#s18">[18]</a> The January 2025 standard allows 26 to 40 holes.<a class="cite" href="#s21">[21]</a> One reviewer reports USA Pickleball began allowing 44-hole balls in August 2026; we found no official source for that.<a class="cite" href="#s17">[17]</a></p></li>
+  </ol>
+</section>
+
+<section id="opinions" class="sec" aria-labelledby="op-h">
+  <span class="kicker">Reviews and opinions</span>
+  <h2 id="op-h">What reviewers say, side by side.</h2>
+  <p class="legend">Opinions, not measurements. Most of these reviewers earn affiliate commission, and one got free X-44 samples from Franklin.<a class="cite" href="#s17">[17]</a></p>
+  <table class="h2h">
+    <caption class="sr-only">Reviewer opinions on the LT Pro 48, Franklin X-40 and Franklin X-44</caption>
+    <thead><tr><td></td><th scope="col" class="c-lt">Life Time LT Pro 48</th><th scope="col" class="c-fr">Franklin X-40</th><th scope="col" class="c-x4">Franklin X-44</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Pace and feel</th><td class="c-lt" data-label="LT Pro 48">Fastest. One reviewer's preferred pace;<a class="cite" href="#s6">[6]</a> a pro found it "ever so slightly too fast."<a class="cite" href="#s9">[9]</a></td><td class="c-fr" data-label="Franklin X-40">Slowest and softest of the three.<a class="cite" href="#s6">[6]</a><a class="cite" href="#s19">[19]</a></td><td class="c-x4" data-label="Franklin X-44">Between the two, closer to the LT. Firmer, livelier feel.<a class="cite" href="#s6">[6]</a><a class="cite" href="#s15">[15]</a><a class="cite" href="#s17">[17]</a></td></tr>
+      <tr><th scope="row">Visibility</th><td class="c-lt" data-label="LT Pro 48">Its "biggest weakness," per one reviewer.<a class="cite" href="#s6">[6]</a></td><td class="c-fr" data-label="Franklin X-40">Optic yellow. Not singled out by these reviewers.</td><td class="c-x4" data-label="Franklin X-44">"Excellent." Easier to track than the LT.<a class="cite" href="#s6">[6]</a><a class="cite" href="#s17">[17]</a><a class="cite" href="#s19">[19]</a></td></tr>
+      <tr><th scope="row">Durability</th><td class="c-lt" data-label="LT Pro 48">"Most durable ball I've played,"<a class="cite" href="#s19">[19]</a> "proven itself over time."<a class="cite" href="#s6">[6]</a> Another reviewer's game count matches the X-40.<a class="cite" href="#s8">[8]</a></td><td class="c-fr" data-label="Franklin X-40">Softens with play; "wears faster and cracks sooner" than the LT, per one reviewer.<a class="cite" href="#s19">[19]</a></td><td class="c-x4" data-label="Franklin X-44">Unproven. "Hasn't lasted as long as the Life Time" for one reviewer;<a class="cite" href="#s6">[6]</a> fine after 30 games for another.<a class="cite" href="#s17">[17]</a></td></tr>
+      <tr><th scope="row">Shape</th><td class="c-lt" data-label="LT Pro 48">Recovers shape fast on slow-motion video; no out-of-round balls reported.<a class="cite" href="#s10">[10]</a><a class="cite" href="#s7">[7]</a></td><td class="c-fr" data-label="Franklin X-40">Shows a flat spot on impact, then recovers.<a class="cite" href="#s10">[10]</a></td><td class="c-x4" data-label="Franklin X-44">No flat spots or odd hops in about four hours (one ball); stayed round over 30 games.<a class="cite" href="#s15">[15]</a><a class="cite" href="#s17">[17]</a></td></tr>
+      <tr><th scope="row">Bounce consistency</th><td class="c-lt" data-label="LT Pro 48">10 out of 10.<a class="cite" href="#s6">[6]</a></td><td class="c-fr" data-label="Franklin X-40">Used as the reference ball, not scored.<a class="cite" href="#s6">[6]</a></td><td class="c-x4" data-label="Franklin X-44">9 out of 10: bounces higher, with more variation.<a class="cite" href="#s6">[6]</a></td></tr>
+      <tr><th scope="row">Heat</th><td class="c-lt" data-label="LT Pro 48">Holds up better above 90&deg;F, per one reviewer.<a class="cite" href="#s7">[7]</a></td><td class="c-fr" data-label="Franklin X-40">Goes "mushy" above 90&deg;F, per the same reviewer.<a class="cite" href="#s7">[7]</a></td><td class="c-x4" data-label="Franklin X-44">No reports yet. Franklin claims all-weather play.<a class="cite" href="#s13">[13]</a></td></tr>
+      <tr><th scope="row">Verdict</th><td class="c-lt" data-label="LT Pro 48">"Best overall";<a class="cite" href="#s6">[6]</a> first pick in another guide.<a class="cite" href="#s19">[19]</a></td><td class="c-fr" data-label="Franklin X-40">The approved, widely sold fallback.<a class="cite" href="#s19">[19]</a></td><td class="c-x4" data-label="Franklin X-44">Best for visibility at near-LT pace;<a class="cite" href="#s6">[6]</a> "the ball to try if your group has trouble seeing the Lifetime."<a class="cite" href="#s19">[19]</a></td></tr>
     </tbody>
   </table>
 </section>
@@ -465,19 +555,19 @@ footer { padding-top: 24px; padding-bottom: 40px; border-top: 2px solid var(--li
   <span class="kicker">The case against switching</span>
   <h2 id="fair-h" class="sr-only">The case against switching</h2>
   <div class="fair">
-    <div><h3>Not USA Pickleball approved.</h3><p>The X-40 is on the approved list; the LT is not, and the 2025 rules allow 26 to 40 holes.<a class="cite" href="#s11">[11]</a><a class="cite" href="#s12">[12]</a> If you play USAP-sanctioned events, you will compete with a different ball.</p></div>
-    <div><h3>Faster is not better for everyone.</h3><p>Pro Zane Navratil called it "ever so slightly too fast," reported less spin, and noted some arm soreness.<a class="cite" href="#s9">[9]</a> Another reviewer rates visibility as its main weakness.<a class="cite" href="#s6">[6]</a></p></div>
+    <div><h3>Not USA Pickleball approved.</h3><p>The X-40 is on the approved list; the LT and the X-44 are not, and the 2025 rules allow 26 to 40 holes.<a class="cite" href="#s11">[11]</a><a class="cite" href="#s12">[12]</a><a class="cite" href="#s18">[18]</a> If you play USAP-sanctioned events, you will compete with a different ball.</p></div>
+    <div><h3>Faster is not better for everyone.</h3><p>Pro Zane Navratil called it "ever so slightly too fast," reported less spin, and noted some arm soreness.<a class="cite" href="#s9">[9]</a> Another reviewer rates visibility as its main weakness.<a class="cite" href="#s6">[6]</a> The X-44 is nearly as fast, so it does not avoid the speed question.<a class="cite" href="#s16">[16]</a></p></div>
     <div><h3>The durability edge is unproven.</h3><p>The LT costs the same or more per ball.<a class="cite" href="#s8">[8]</a> It only saves money if it lasts longer, and the only game counts published do not show that.</p></div>
   </div>
 </section>
 
 <section id="test" class="test" aria-labelledby="test-h">
   <h2 id="test-h">The court test</h2>
-  <p class="lead">Feel is subjective and durability on our courts is unmeasured. Compare both balls under the same conditions and record the result.</p>
+  <p class="lead">Feel is subjective and durability on our courts is unmeasured. Compare the balls under the same conditions and record the result.</p>
   <div class="print-only print-qr">{{QR}}<span>Sources, numbers,<br>and the vote:<br>balls.93.fyi</span></div>
   <ol class="steps">
-    <li>Flip a coin for which ball goes first. Use new balls of each.</li>
-    <li>Play one game with each, back to back, same four players.</li>
+    <li>Draw lots for the order the balls go in. Use a new ball of each.</li>
+    <li>Play one game with each ball, back to back, same four players. Two balls or all three both work.</li>
     <li>Vote before discussing it. Pass this phone; each player taps once.</li>
     <li>For durability, write the first-use date on each ball and note the date it cracks or goes out of round.</li>
   </ol>
@@ -485,12 +575,14 @@ footer { padding-top: 24px; padding-bottom: 40px; border-top: 2px solid var(--li
   <div class="vote" role="group" aria-labelledby="vote-q">
     <button class="btn" type="button" data-vote="lt">LT Pro 48</button>
     <button class="btn fr" type="button" data-vote="fr">Franklin X-40</button>
+    <button class="btn x4" type="button" data-vote="x4">Franklin X-44</button>
     <button class="btn same" type="button" data-vote="same">No difference</button>
   </div>
   <p class="status" id="status" role="status" aria-live="polite"></p>
   <div class="tally" aria-label="Votes on this phone">
     <div class="bar lt"><span>LT Pro 48</span><span class="track"><span class="fill" data-fill="lt"></span></span><span class="n" data-n="lt">0</span></div>
     <div class="bar fr"><span>Franklin X-40</span><span class="track"><span class="fill" data-fill="fr"></span></span><span class="n" data-n="fr">0</span></div>
+    <div class="bar x4"><span>Franklin X-44</span><span class="track"><span class="fill" data-fill="x4"></span></span><span class="n" data-n="x4">0</span></div>
     <div class="bar same"><span>No difference</span><span class="track"><span class="fill" data-fill="same"></span></span><span class="n" data-n="same">0</span></div>
     <p class="note">Votes are saved on this phone only. Nothing is sent anywhere, so this is a tally for one group passing one phone, not a court-wide poll. Players can see which ball is which, so the vote is not blind.</p>
     <div class="tally-actions">
@@ -500,7 +592,7 @@ footer { padding-top: 24px; padding-bottom: 40px; border-top: 2px solid var(--li
   </div>
 </section>
 
-<p class="print-only fine fine-1">Bracketed numbers refer to the source list at balls.93.fyi. Speed and bounce: Pickleball Effect, Oct 2026. Game counts and prices: Pickleheads, Oct 2026. Specs: Pickleball Central product pages. Approval: USA Pickleball approved ball list and 2025 rule 2.D.1, checked Nov 2026. No lab tests were run for this handout.</p>
+<p class="print-only fine fine-1">Bracketed numbers refer to the source list at balls.93.fyi. Speed and bounce: Pickleball Effect, Oct 2026. Game counts and prices: Pickleheads, Oct 2026. Specs: Pickleball Central and Franklin product pages. X-44: Pickleball Effect, The Dink, KewCast, PickleTip, Dec 2026. Approval: USA Pickleball approved ball list and 2025 rule 2.D.1, checked Nov 2026. No lab tests were run for this handout.</p>
 <p class="print-only fine fine-2">Ball illustrations are schematic, drawn to show hole count and edge geometry, not exact factory hole placement. About twenty holes of each ball are visible from any one side. The cross-sections illustrate Life Time's stated mechanism and are not test results.</p>
 
 <section id="watch" class="sec noprint" aria-labelledby="watch-h">
@@ -509,39 +601,51 @@ footer { padding-top: 24px; padding-bottom: 40px; border-top: 2px solid var(--li
   <ul class="links">
     <li><a href="https://www.youtube.com/watch?v=IDTvFvIeWAY" rel="noopener">Life Time Pickleball Ball Review <small>Zane Navratil, pro player. He states no financial tie to Life Time.</small></a></li>
     <li><a href="https://www.youtube.com/watch?v=vAT3NywfwTU" rel="noopener">Most Popular Pickleball Balls Ranked: Data-Driven Test <small>Pickleball Effect. Tests the LT Pro 48 and the Franklin X-40 side by side.</small></a></li>
+    <li><a href="https://www.youtube.com/watch?v=uPHvwvuKpa8" rel="noopener">Franklin X-44 vs LT Pro-48: The Lab Result We Did Not Expect <small>KewCast with John Kew. Ball-cannon test of the X-44 and the LT. The show has sponsors.</small></a></li>
   </ul>
 </section>
 
 <section id="buy" class="sec noprint" aria-labelledby="buy-h">
   <span class="kicker">For the trial</span>
-  <h2 id="buy-h">Where to buy the LT Pro 48.</h2>
-  <p>A 3-pack was listed from $12.99 in October 2026.<a class="cite" href="#s6">[6]</a> Prices change, so check the store. This page earns nothing from the link.</p>
+  <h2 id="buy-h">Where to buy the newer balls.</h2>
+  <p>An LT Pro 48 3-pack was listed from $12.99 in October 2026.<a class="cite" href="#s6">[6]</a> The X-44 launched at $14.99 for 4 or $39.99 for 12 on Franklin's site, excluded from coupons, and has often been sold out.<a class="cite" href="#s17">[17]</a><a class="cite" href="#s18">[18]</a> Prices change, so check the store. This page earns nothing from the links.</p>
   <ul class="links">
     <li><a href="https://pickleballcentral.com/life-time-lt-pro-48-pickleball/" rel="noopener">LT Pro 48 at Pickleball Central <small>pickleballcentral.com</small></a></li>
+    <li><a href="https://franklinsports.com/x44" rel="noopener">X-44 at Franklin Sports <small>franklinsports.com</small></a></li>
   </ul>
 </section>
 
 <section id="sources" class="sec noprint" aria-labelledby="sources-h">
   <h2 id="sources-h">Sources</h2>
-  <p class="src-note">All sources were read in November 2026. Nobody here ran lab tests. Sources 1 to 3 come from Life Time or its tour partners. Sources 4 and 5 are a retailer that sells both balls. Sources 6 to 8 are independent reviewers who earn affiliate commission on ball sales. No controlled durability or temperature test of these two balls has been published.</p>
+  <p class="src-note">Sources 1 to 12 were read in November 2026 and 13 to 22 on December 8, 2026; source 6 and the approved list were checked again then. Nobody here ran lab tests. Sources 1 to 3 come from Life Time or its tour partners, and 13 and 14 from Franklin. Sources 4 and 5 are a retailer that sells the balls. Sources 6 to 8 are independent reviewers who earn affiliate commission on ball sales; the reviewer in 17 received free X-44 samples from Franklin. No controlled durability or temperature test of any of these balls has been published.</p>
   <ol class="src">
     <li id="s1"><a href="https://ppatour.com/lt-pro-48-pickleball-named-official-ball-of-carvana-ppa-tour/" rel="noopener">LT Pro 48 Pickleball Named Official Ball of Carvana PPA Tour</a>, PPA Tour, August 1, 2025. Exclusive PPA ball from August 2025. States that Life Time hosts PPA events; the PPA sponsor list names Life Time an Official Platinum Partner.</li>
     <li id="s2"><a href="https://ir.lifetime.life/news-events/press-releases/detail/1201" rel="noopener">LT Pro 48 Named Official Ball of Major League Pickleball</a>, Life Time press release, April 29, 2026. Describes Life Time as a host venue partner for MLP events.</li>
     <li id="s3"><a href="https://experiencelife.lifetime.life/article/reinvention-in-action/" rel="noopener">Reinvention in Action</a>, by Life Time's CEO, Experience Life, August 29, 2025. Design account: 48 equal holes, chamfered edges, patent-pending. Contains no test data.</li>
     <li id="s4"><a href="https://pickleballcentral.com/life-time-lt-pro-48-pickleball/" rel="noopener">Life Time LT Pro 48 product page</a>, Pickleball Central. 48 holes, 26 g, 2.9 in, two-piece injection molded, bounces 33.5 in when dropped from 78 in onto concrete. No customer reviews yet.</li>
     <li id="s5"><a href="https://pickleballcentral.com/x-performance-40-outdoor-ball/" rel="noopener">Franklin X-40 product page</a>, Pickleball Central. 40 drilled holes, one-piece rotationally molded, 2.91 in, listed as both 0.88 oz and 26 g, USAP approved. 948 customer reviews; some mention cracking, others long life.</li>
-    <li id="s6"><a href="https://pickleballeffect.com/equipment-reviews/franklin-x-44-vs-lifetime-lt-pro-48-vs-selkirk-s2-pro/" rel="noopener">Franklin X-44 vs Life Time LT Pro 48 vs Selkirk S2 Pro</a>, Pickleball Effect, October 28, 2026. Source of the speed, pop, and bounce numbers; the X-40 is the reference ball. One tester; sample size and conditions not stated.</li>
+    <li id="s6"><a href="https://pickleballeffect.com/equipment-reviews/franklin-x-44-vs-lifetime-lt-pro-48-vs-selkirk-s2-pro/" rel="noopener">Franklin X-44 vs Life Time LT Pro 48 vs Selkirk S2 Pro</a>, Pickleball Effect, October 28, 2026. By Braydon Unsicker. Source of the speed, pop, bounce, and spin numbers for all three balls; the X-40 is the reference ball. One tester; sample size and conditions not stated. His X-44 lasted about 3.5 sessions (7 hours) before microcracks.</li>
     <li id="s7"><a href="https://pickleballeffect.com/equipment-reviews/best-pickleball-balls-tested-ranked/" rel="noopener">Best Pickleball Balls, Tested and Ranked</a>, Pickleball Effect, April 20, 2026. Reviewer's experience of durability, shape, and heat. No measurements.</li>
     <li id="s8"><a href="https://www.pickleheads.com/pickleball-gear/pickleball-balls" rel="noopener">Pickleball balls guide</a>, Pickleheads, updated October 5, 2026. Games per ball and price per ball from on-court use of at least five hours per product.</li>
     <li id="s9"><a href="https://www.thedinkpickleball.com/whats-the-deal-with-the-new-life-time-pickleball-zane-navratil-weighs-in/" rel="noopener">What's the Deal with the New Life Time Pickleball?</a>, Zane Navratil, The Dink, May 21, 2025. Compares the LT with the Vulcan ball, not the X-40.</li>
     <li id="s10"><a href="https://thedinkpickleball.com/comparing-life-time-and-franklin-pickleballs-in-slow-motion" rel="noopener">Comparing Life Time and Franklin Pickleballs in Slow Motion</a>, The Dink, February 11, 2026. John Kew's high-speed video. Visual observation, no numbers.</li>
-    <li id="s11"><a href="https://equipment.usapickleball.org/ball-list/" rel="noopener">Approved ball list</a>, USA Pickleball. Franklin X-40 models are listed. No Life Time ball was found where the brand would sort alphabetically; not every page of the list was checked.</li>
-    <li id="s12"><a href="https://playpickleball.com/2025-usa-pickleball-rules-section-2-court-and-equipment" rel="noopener">2025 USA Pickleball rules, section 2</a>, as reproduced by PlayPickleball. Rule 2.D.1: 26 to 40 circular holes. The 2026 rulebook was not checked.</li>
+    <li id="s11"><a href="https://equipment.usapickleball.org/ball-list/" rel="noopener">Approved ball list</a>, USA Pickleball. Franklin X-40 models are listed. Checked again December 2026: the Franklin entries (X-40, X-26, FS Pro, Eco Beta) include no X-44, and no Life Time or LT ball appears where the brand would sort alphabetically. Not every page of the list was checked.</li>
+    <li id="s12"><a href="https://playpickleball.com/2025-usa-pickleball-rules-section-2-court-and-equipment" rel="noopener">2025 USA Pickleball rules, section 2</a>, as reproduced by PlayPickleball. Rule 2.D.1: 26 to 40 circular holes. See also source 21.</li>
+    <li id="s13"><a href="https://franklinsports.com/x44" rel="noopener">X-44 Performance Pickleballs</a>, Franklin Sports product page. 44 precision-beveled holes, two-piece, 2.9 in (74 mm), 0.92 oz (26 g), "all-weather performance," 100+ sample iterations. No approval claim.</li>
+    <li id="s14"><a href="https://www.financialcontent.com/article/bizwire-2026-12-8-franklin-sports-raises-the-bar-in-pickleball-with-new-x-44-ball-developed-with-world-no-1-anna-leigh-waters" rel="noopener">Franklin Sports Raises the Bar in Pickleball with New X-44 Ball</a>, Franklin press release via Business Wire, December 8, 2026. Developed with Anna Leigh Waters. Claims only, no test data.</li>
+    <li id="s15"><a href="https://www.thedinkpickleball.com/the-franklin-x-44-pickleball-faster-brighter-more-durable/" rel="noopener">Why the Franklin X-44 Might Be Your New Favorite Pickleball</a>, Alex E. Weaver, The Dink, November 9, 2026. Reports John Kew's ball-cannon test: initial rebound about 20% higher than the X-40, leveling out after break-in. Its page title calls the ball "more durable," but the article gives no durability data.</li>
+    <li id="s16"><a href="https://www.youtube.com/watch?v=uPHvwvuKpa8" rel="noopener">Franklin X-44 vs LT Pro-48: The Lab Result We Did Not Expect</a>, KewCast 123, John Kew, September 21, 2026. Two new balls, 100 cannon impacts each, same afternoon: about 2% apart in rebound, both about 20% above the X-40, both lost about 18% of their pop, mostly in the first 50 hits. Figures taken from the episode description; the full episode was not reviewed.</li>
+    <li id="s17"><a href="https://www.pickletip.com/franklin-x44-pickleball/" rel="noopener">Franklin X44 Review: Release Date, Price &amp; 30-Game Test</a>, Sid Parfait, PickleTip, updated October 28, 2026. About 30 outdoor games near New Orleans at about 68&deg;F with Franklin-supplied samples. Launch prices. Reports, without an official source, that 44-hole balls became allowed in August 2026.</li>
+    <li id="s18"><a href="https://pickleballinsiders.com/franklin-x-44-vs-x-40/" rel="noopener">Franklin X-44 vs X-40: Faster, and Not on the List</a>, Pickleball Insiders, November 22, 2026. No X-44 among 13 Franklin rows on the approved list. Describes the X-44 as injection molded and notes it is often sold out.</li>
+    <li id="s19"><a href="https://www.mattspickleball.com/best-pickleball-balls" rel="noopener">Best Pickleball Balls 2026: The Only Two Worth Buying</a>, Matt Khoury, Matt's Pickleball, updated December 2, 2026. Ranks the LT first and the X-40 second; X-44 durability "I don't know yet."</li>
+    <li id="s20"><a href="https://pickleballscience.org/?p=3549" rel="noopener">DuraFast 40 vs Franklin X-40 Pickleballs</a>, Pickleball Science, April 7, 2023. Measured X-40 stiffness about 94 lb/in new, losing about 10% every four games; balls cracked after about 30 games. Florida outdoor courts, 3.5 players.</li>
+    <li id="s21"><a href="https://equipment.usapickleball.org/docs/Equipment-Standards-Manual.pdf" rel="noopener">Equipment Standards Manual</a>, USA Pickleball, revision 3.0, January 2025. Balls: 26 to 40 holes, 22.1 to 26.5 g, 2.87 to 2.97 in, 30 to 34 in bounce. The newest edition we could find.</li>
+    <li id="s22"><a href="https://pickleballscience.org/?p=3707" rel="noopener">Pickleball Reviews</a>, Pickleball Science, June 2023. X-40 stiffness about 89 lb/in new; useful life about 7 games by their 10% stiffness-loss cutoff.</li>
   </ol>
 </section>
 </main>
 <footer>
-  <p>Put together by players for our open-play courts. No sponsorship, no affiliate links, not affiliated with Life Time, Franklin Sports, the PPA Tour, or MLP. Ball illustrations are drawn by hand in code.</p>
+  <p>Put together by players for our open-play courts. No sponsorship, no affiliate links, not affiliated with Life Time, Franklin Sports, the PPA Tour, the APP, or MLP. Ball illustrations are drawn by hand in code.</p>
 </footer>
 <script>
 (function () {
@@ -555,17 +659,20 @@ footer { padding-top: 24px; padding-bottom: 40px; border-top: 2px solid var(--li
   });
 
   var KEY = 'lt-two-game-test-v1';
-  var LABELS = { lt: 'LT Pro 48', fr: 'Franklin X-40', same: 'No difference' };
-  var state = { lt: 0, fr: 0, same: 0, log: [] };
+  var LABELS = { lt: 'LT Pro 48', fr: 'Franklin X-40', x4: 'Franklin X-44', same: 'No difference' };
+  function empty() { return { lt: 0, fr: 0, x4: 0, same: 0, log: [] }; }
+  var state = empty();
   try {
     var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (saved && Array.isArray(saved.log)) state = saved;
   } catch (e) { /* storage blocked: keep an in-memory tally */ }
+  // Tallies saved before the X-44 was added have no x4 count.
+  Object.keys(LABELS).forEach(function (k) { if (typeof state[k] !== 'number') state[k] = 0; });
   var status = document.getElementById('status');
 
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
   function render() {
-    var total = state.lt + state.fr + state.same;
+    var total = state.lt + state.fr + state.x4 + state.same;
     Object.keys(LABELS).forEach(function (k) {
       document.querySelector('[data-n="' + k + '"]').textContent = state[k];
       document.querySelector('[data-fill="' + k + '"]').style.width = total ? (100 * state[k] / total) + '%' : '0';
@@ -586,7 +693,7 @@ footer { padding-top: 24px; padding-bottom: 40px; border-top: 2px solid var(--li
   });
   document.getElementById('reset').addEventListener('click', function () {
     if (!confirm('Clear every vote saved on this phone?')) return;
-    state = { lt: 0, fr: 0, same: 0, log: [] }; save(); render();
+    state = empty(); save(); render();
     status.textContent = 'Tally cleared.';
   });
   render();
