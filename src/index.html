@@ -92,6 +92,8 @@ a { color: var(--lt-ink); text-underline-offset: 3px; text-decoration-thickness:
 .hero { padding: max(28px, env(safe-area-inset-top)) 0 36px; border-top: 0; }
 .hero .kicker { margin-top: 12px; }
 .hero h1 span { color: var(--lt-ink); }
+.hero h1 span.plain { color: inherit; }
+.nowrap { white-space: nowrap; }
 .sub { font-size: 1.15rem; color: var(--muted); max-width: 40em; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 .btn {
@@ -202,7 +204,8 @@ a { color: var(--lt-ink); text-underline-offset: 3px; text-decoration-thickness:
   .h2h, .h2h tbody, .h2h tr, .h2h th, .h2h td { display: block; width: auto; }
   .h2h thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .h2h tr { background: var(--surface); border-radius: var(--radius); margin-bottom: 14px; padding: 14px 16px; }
-  .h2h tbody th { padding: 0 0 8px; border: 0; font-size: 1.1rem; }
+  .h2h tbody th { width: auto; padding: 0 0 8px; border: 0; font-size: 1.1rem; }
+  .h2h td { width: auto; }
   .h2h td { padding: 8px 0 8px 12px; border: 0; border-left: 5px solid var(--fr); background: none !important; }
   .h2h td.c-lt { border-left-color: var(--lt); margin-bottom: 8px; }
   .h2h td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
@@ -327,7 +330,7 @@ footer { padding-top: 24px; padding-bottom: 40px; border-top: 2px solid var(--li
 
 <header class="hero">
   <span class="kicker">Ball comparison. Evidence review.</span>
-  <h1>LT&nbsp;Pro&nbsp;48 vs <span>Franklin&nbsp;X&#8209;40</span> vs&nbsp;X&#8209;44.</h1>
+  <h1>LT&nbsp;Pro&nbsp;48 vs <span class="nowrap">Franklin X-40</span> vs <span class="nowrap plain">X-44.</span></h1>
   <p class="sub">How the Life Time LT Pro 48, the Franklin X-40 and Franklin's new X-44 compare for open play. This page separates what has been measured from what reviewers report, what the makers claim, and what nobody has tested, then gives a court test to settle the rest.</p>
   <div class="cta-row">
     <a class="btn" href="#reasons">See the evidence</a>
