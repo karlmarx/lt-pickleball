@@ -97,6 +97,7 @@ a { color: var(--lt-ink); text-underline-offset: 3px; text-decoration-thickness:
 .hero h1 span { color: var(--lt-ink); }
 .hero h1 span.plain { color: inherit; }
 .nowrap { white-space: nowrap; }
+.hero h1 span.nowrap { color: inherit; }
 .sub { font-size: 1.15rem; color: var(--muted); max-width: 40em; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 .btn {
@@ -150,7 +151,7 @@ a { color: var(--lt-ink); text-underline-offset: 3px; text-decoration-thickness:
 .ball-fig.fr h3, .ball-fig.fr .spec { color: var(--fr-ink); }
 .ball-fig.x4 h3, .ball-fig.x4 .spec { color: var(--x4-ink); }
 .ball-fig.s2 h3, .ball-fig.s2 .spec { color: var(--s2-ink); }
-.ball-static { display: block; max-width: 280px; margin: 0 auto; padding: 8px; }
+.ball-static { display: block; max-width: 280px; margin: 0 auto; padding: 8px 8px 58px; }
 .ball-static svg { display: block; width: 100%; height: auto; }
 .ball-btn {
   display: block; width: 100%; max-width: 280px; margin: 0 auto; padding: 8px;
@@ -217,7 +218,6 @@ a { color: var(--lt-ink); text-underline-offset: 3px; text-decoration-thickness:
 .h2h .na { color: var(--muted); font-weight: 500; font-style: italic; }
 .h2h tbody th { width: 20%; font-weight: 800; }
 .h2h td { width: 20%; }
-.h2h td.c-lt { background: var(--lt-tint); font-weight: 700; }
 @media (max-width: 599px) {
   .h2h, .h2h tbody, .h2h tr, .h2h th, .h2h td { display: block; width: auto; }
   .h2h thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -388,7 +388,7 @@ footer { padding-top: 24px; padding-bottom: 40px; border-top: 2px solid var(--li
       <tr><th scope="row">Bounce lost in break-in <a class="cite" href="#s1">[1]</a></th><td class="c-lt" data-label="LT Pro 48">0.37 in</td><td class="c-fr" data-label="Franklin X-40">0.18 in</td><td class="c-x4" data-label="Franklin X-44">1.15 in</td><td class="c-s2" data-label="Selkirk S2 Pro">0.06 in</td></tr>
       <tr><th scope="row">Spin, used ball <a class="cite" href="#s1">[1]</a></th><td class="c-lt" data-label="LT Pro 48">2,092 rpm</td><td class="c-fr" data-label="Franklin X-40">2,089 rpm</td><td class="c-x4" data-label="Franklin X-44">2,126 rpm</td><td class="c-s2" data-label="Selkirk S2 Pro">2,104 rpm</td></tr>
       <tr class="sub-h"><th scope="rowgroup" colspan="5">John Kew's ball cannon</th></tr>
-      <tr><th scope="row">Rebound vs the X-40 <a class="cite" href="#s2">[2]</a><a class="cite" href="#s3">[3]</a></th><td class="c-lt" data-label="LT Pro 48">About 20% higher</td><td class="c-fr" data-label="Franklin X-40">Baseline</td><td class="c-x4" data-label="Franklin X-44">About 20% higher, within 2% of the LT</td><td class="c-s2" data-label="Selkirk S2 Pro"><span class="na">Not tested</span></td></tr>
+      <tr><th scope="row">Rebound vs the X-40 <a class="cite" href="#s2">[2]</a><a class="cite" href="#s6">[6]</a></th><td class="c-lt" data-label="LT Pro 48">About 20% higher</td><td class="c-fr" data-label="Franklin X-40">Baseline</td><td class="c-x4" data-label="Franklin X-44">About 20% higher, within 2% of the LT</td><td class="c-s2" data-label="Selkirk S2 Pro"><span class="na">Not tested</span></td></tr>
       <tr><th scope="row">Pop lost over first 100 hits <a class="cite" href="#s2">[2]</a></th><td class="c-lt" data-label="LT Pro 48">About 18%, mostly in the first 50</td><td class="c-fr" data-label="Franklin X-40"><span class="na">Not tested</span></td><td class="c-x4" data-label="Franklin X-44">About 18%, mostly in the first 50</td><td class="c-s2" data-label="Selkirk S2 Pro"><span class="na">Not tested</span></td></tr>
       <tr><th scope="row">Cracks in 500 hits at 50 mph <a class="cite" href="#s3">[3]</a></th><td class="c-lt" data-label="LT Pro 48">None</td><td class="c-fr" data-label="Franklin X-40">None</td><td class="c-x4" data-label="Franklin X-44"><span class="na">Not tested</span></td><td class="c-s2" data-label="Selkirk S2 Pro"><span class="na">Not tested</span></td></tr>
       <tr class="sub-h"><th scope="rowgroup" colspan="5">Other measurements</th></tr>
