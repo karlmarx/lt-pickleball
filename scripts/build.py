@@ -37,6 +37,10 @@ PDF_NAME = "LT-Pro-48-handout.pdf"
 # Ball kinds drawn with a beveled ring around each hole.
 BEVELED = {"lt", "x4"}
 
+# Relative hole sizes for balls with mixed holes. The Selkirk S2 Pro lists
+# 7.5, 6.5 and 4 mm holes; the drawing cycles through them as a schematic.
+HOLE_SCALES = {"s2": (1.0, 6.5 / 7.5, 4.0 / 7.5)}
+
 GOLDEN_ANGLE = math.pi * (3.0 - math.sqrt(5.0))
 
 # Holes whose surface normal faces the viewer less than this are dropped. Holes
@@ -52,11 +56,13 @@ class Hole:
         x: Projected x position, unit sphere coordinates (right is positive).
         y: Projected y position, unit sphere coordinates (up is positive).
         depth: How directly the hole faces the viewer, from 0 (edge) to 1.
+        index: Position of the hole in the Fibonacci sequence, used to vary size.
     """
 
     x: float
     y: float
     depth: float
+    index: int = 0
 
 
 def fibonacci_sphere(n: int) -> list[tuple[float, float, float]]:
@@ -108,10 +114,10 @@ def visible_holes(n: int, ax: float = 0.35, ay: float = 0.25) -> list[Hole]:
         Holes facing the viewer, sorted back to front for painting.
     """
     holes = []
-    for p in fibonacci_sphere(n):
+    for i, p in enumerate(fibonacci_sphere(n)):
         x, y, z = rotate(p, ax, ay)
         if z > MIN_FACING:
-            holes.append(Hole(x=x, y=y, depth=z))
+            holes.append(Hole(x=x, y=y, depth=z, index=i))
     return sorted(holes, key=lambda h: h.depth)
 
 
@@ -156,7 +162,8 @@ def ball_svg(kind: str, n: int, hole_r: float, title: str) -> tuple[str, int]:
 
     Args:
         kind: ``"lt"`` (green, chamfered holes), ``"fr"`` (yellow, plain
-            drilled holes) or ``"x4"`` (yellow, beveled holes).
+            drilled holes), ``"x4"`` (yellow, beveled holes) or ``"s2"``
+            (plain holes in three sizes).
         n: Total holes on the ball.
         hole_r: Hole radius in drawing units (ball radius is 90).
         title: Accessible title for the drawing.
@@ -179,7 +186,9 @@ def ball_svg(kind: str, n: int, hole_r: float, title: str) -> tuple[str, int]:
         cx, cy = c + radius * h.x, c - radius * h.y
         angle = math.degrees(math.atan2(-h.y, h.x))
         # A hole at the very center has no radial direction; any angle works.
-        rx, ry = hole_r * h.depth, hole_r
+        scales = HOLE_SCALES.get(kind)
+        r = hole_r * scales[h.index % len(scales)] if scales else hole_r
+        rx, ry = r * h.depth, r
         if kind in BEVELED:
             parts.append(ellipse(cx, cy, rx * 1.55, ry * 1.55, angle, "bevel"))
         parts.append(ellipse(cx, cy, rx, ry, angle, "hole"))
@@ -248,6 +257,7 @@ def draw_balls(full_titles: bool = True) -> dict[str, tuple[str, int]]:
         "lt": (48, 7.0, "LT Pro 48", "bright green, 48 holes with beveled edges"),
         "fr": (40, 8.0, "Franklin X-40", "optic yellow, 40 plain drilled holes"),
         "x4": (44, 7.4, "Franklin X-44", "optic yellow, 44 holes with beveled edges"),
+        "s2": (38, 8.6, "Selkirk S2 Pro", "38 holes in three sizes"),
     }
     out = {}
     for kind, (n, hole_r, name, desc) in specs.items():
@@ -336,7 +346,10 @@ def main() -> None:
     parser.add_argument("--pdf", action="store_true", help="render the handout PDF")
     args = parser.parse_args()
     counts = build_html()
-    print(f"visible holes: LT {counts['lt']}, X-40 {counts['fr']}, X-44 {counts['x4']}")
+    print(
+        f"visible holes: LT {counts['lt']}, X-40 {counts['fr']}, "
+        f"X-44 {counts['x4']}, S2 {counts['s2']}"
+    )
     if args.og:
         build_og()
         print("wrote public/og.png")
